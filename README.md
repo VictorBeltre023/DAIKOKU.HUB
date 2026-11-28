@@ -1,0 +1,2 @@
+# DAIKOKU.HUB
+Daikoku Hub
