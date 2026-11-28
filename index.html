@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Daikoku Hub | El centro de los entusiastas</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #090909;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+
+
+        header {
+            background-color: #111;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #d71932;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logo span,
+        .section-title span {
+            color: #e31b35;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ed203d;
+        }
+
+
+
+        .hero {
+            min-height: 580px;
+            display: flex;
+            align-items: center;
+            padding: 70px 10%;
+            background:
+                linear-gradient(90deg, #080808 10%, rgba(0,0,0,.75)),
+                radial-gradient(ellipse at 80% 50%, #721020, #090909 65%);
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 75px);
+            line-height: 1;
+        }
+
+        .hero h1 span {
+            color: #ed1c3b;
+        }
+
+        .hero p {
+            color: #bbb;
+            font-size: 17px;
+            line-height: 1.8;
+            margin: 25px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #df1935;
+            color: white;
+            padding: 14px 27px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: white;
+            color: black;
+            transform: translateY(-3px);
+        }
+
+
+
+        section {
+            padding: 75px 9%;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            color: #999;
+            margin-bottom: 35px;
+        }
+
+
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 280px);
+            gap: 22px;
+        }
+
+        .video-card {
+            display: block;
+            width: 100%;
+            background: #171717;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 8px 25px #e31b3530;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+        }
+
+        .video-card h3 {
+            padding: 16px;
+            font-size: 16px;
+        }
+
+
+
+        .about {
+            background: #121212;
+            text-align: center;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: 20px auto;
+            color: #aaa;
+            line-height: 1.9;
+        }
+
+
+
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+        }
+
+        .culture-card {
+            padding: 35px 20px;
+            text-align: center;
+            background: linear-gradient(145deg, #211014, #111);
+            border: 1px solid #392027;
+            border-radius: 8px;
+        }
+
+        .culture-card h3 {
+            color: #ed1c3b;
+            margin-bottom: 12px;
+        }
+
+        .culture-card p {
+            color: #bbb;
+            line-height: 1.6;
+        }
+
+
+
+        .social {
+            background: #141414;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            padding: 14px 25px;
+            background: #242424;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #df1935;
+        }
+
+      
+
+        footer {
+            background: #050505;
+            text-align: center;
+            padding: 30px;
+            color: #777;
+            border-top: 1px solid #292929;
+        }
+
+        footer span {
+            color: #e31b35;
+        }
+
+      
+
+        @media (max-width: 650px) {
+
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: 480px;
+                padding: 70px 7%;
+            }
+
+            section {
+                padding: 55px 7%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+   
+
+    <header>
+
+        <div class="logo">
+            DAIKOKU <span>HUB</span>
+        </div>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#videos">Videos</a>
+            <a href="#cultura">JDM</a>
+            <a href="#nosotros">Nosotros</a>
+        </nav>
+
+    </header>
+
+    
+
+    <div class="hero" id="inicio">
+
+        <div class="hero-content">
+
+            <h1>
+                EL CENTRO<br>
+                <span>DE LOS ENTUSIASTAS.</span>
+            </h1>
+
+            <p>
+                Más que automóviles, una pasión.
+                Historias, máquinas, cultura japonesa
+                y el mundo del motorsport.
+                Bienvenido a Daikoku Hub.
+            </p>
+
+            <a href="#videos" class="btn">
+                EXPLORAR CONTENIDO
+            </a>
+
+        </div>
+
+    </div>
+
+   
+
+    <section id="videos">
+
+        <h2 class="section-title">
+            ÚLTIMOS <span>VIDEOS</span>
+        </h2>
+
+        <p class="subtitle">
+            Historias y contenido para verdaderos entusiastas.
+        </p>
+
+        <div class="video-grid">
+
+            <a class="video-card"
+               href="https://www.youtube.com/watch?v=u_bVn2DgWE4"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <img
+                    src="https://i.ytimg.com/vi/u_bVn2DgWE4/hqdefault.jpg"
+                    alt="Video de Daikoku Hub sobre el Honda Civic">
+
+                <h3>
+                    Honda Civic de los 90:
+                    El ícono que marcó una época
+                </h3>
+
+            </a>
+
+        </div>
+
+    </section>
+
+   
+
+    <section id="cultura">
+
+        <h2 class="section-title">
+            NUESTRA <span>CULTURA</span>
+        </h2>
+
+        <p class="subtitle">
+            Un universo de velocidad, historia y pasión.
+        </p>
+
+        <div class="culture-grid">
+
+            <div class="culture-card">
+                <h3>JDM</h3>
+                <p>
+                    La esencia de la cultura automotriz japonesa.
+                </p>
+            </div>
+
+            <div class="culture-card">
+                <h3>MOTORSPORT</h3>
+                <p>
+                    Competición, pilotos y leyendas del automovilismo.
+                </p>
+            </div>
+
+            <div class="culture-card">
+                <h3>CAR HISTORY</h3>
+                <p>
+                    Las historias detrás de los automóviles legendarios.
+                </p>
+            </div>
+
+            <div class="culture-card">
+                <h3>CAR CULTURE</h3>
+                <p>
+                    Una comunidad unida por la pasión automotriz.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    
+
+    <section class="about" id="nosotros">
+
+        <h2 class="section-title">
+            ¿QUÉ ES <span>DAIKOKU HUB?</span>
+        </h2>
+
+        <p>
+            Daikoku Hub es un espacio dedicado a los amantes
+            del mundo automotriz. Desde los legendarios
+            deportivos japoneses hasta las grandes historias
+            del automovilismo mundial.
+        </p>
+
+        <p>
+            Nuestro objetivo es compartir, descubrir y mantener
+            viva la pasión por los automóviles.
+        </p>
+
+        <p>
+            <strong>EL CENTRO DE LOS ENTUSIASTAS.</strong>
+        </p>
+
+    </section>
+
+    
+
+    <section class="social">
+
+        <h2 class="section-title">
+            ÚNETE A <span>LA COMUNIDAD</span>
+        </h2>
+
+        <p class="subtitle">
+            Síguenos y forma parte de Daikoku Hub.
+        </p>
+
+        <div class="social-links">
+
+            <a href="https://www.youtube.com/@daikokuhub"
+               target="_blank"
+               rel="noopener noreferrer">
+                YouTube
+            </a>
+
+            <a href="https://www.instagram.com/daikoku.hub/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Instagram
+            </a>
+
+            <a href="https://www.tiktok.com/@daikoku.hub"
+               target="_blank"
+               rel="noopener noreferrer">
+                TikTok
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Créditos -->
+
+    <footer>
+
+        <p>
+            © 2026 <span>DAIKOKU HUB</span> |
+            EL CENTRO DE LOS ENTUSIASTAS
+        </p>
+
+    </footer>
+
+</body>
+</html>
